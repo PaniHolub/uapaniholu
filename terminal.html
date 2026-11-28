@@ -128,13 +128,13 @@ a {
 <div class="terminal">
 
     <div class="header">
-        <b>PANIHOLUB TERMINAL v1.0</b>
-        <span>● ONLINE</span>
+        <b>PANIHOLUB TERMINAL v1.1</b>
+        <span>██████████████▓▓▒ПРАЦЮЄ</span>
     </div>
 
-    <div id="output">WELCOME TO THE VOID...
+    <div id="output">▶Вітаю 
 
-TYPE 'help' TO SEE AVAILABLE COMMANDS.
+напиши 'help' щоб побачити команди.
 
 </div>
 
@@ -164,22 +164,22 @@ function execute(cmd) {
 
         case "help":
             print(`
-AVAILABLE COMMANDS:
+ОСЬО ВОНИ:
 
-help     - show commands
-about    - about this website
-music    - music section
-date     - current date
-clear    - clear terminal
-secret   - secret message
-hello    - say hello
-whoami   - who are you?
+help     - 𓁹побачити команди𓁹
+about    - про сайт
+music    - ♬ музика ♬
+date     - дата?
+clear    - почистити термінал
+secret   - секрєтікі
+hello    - пр
+whoami   - хто ти, бліін?
 `);
             break;
 
         case "about":
             print("PANIHOLUB - PERSONAL WEBSITE.");
-            print("WELCOME TO MY LITTLE CORNER OF INTERNET.");
+            print("Вітаю тебе, ти приперся на мій сайт");
             break;
 
         case "music":
@@ -191,12 +191,34 @@ whoami   - who are you?
             break;
 
         case "hello":
-            print("HELLO, STRANGER. WELCOME HERE.");
+            print("та прівєт, прівєт.");
             break;
+          
+case "whoami": {
+    const whoami = [
+        "ГНОМ.",
+        "Булочка.",
+        "насправді я хз, можливо ти людоящєр?",
+        "зєльоний слонік",
+        "Патрік, ета ти?",
+        "Сігма бой",
+        "грусний тюлєнь",
+        "ти не Оптімус Прайм.",
+        "✞ віруючий, сто проц, тіко що ти тут забув?",
+        "амогус",
+        "ну блііін...ти напевно моя шиза...",
+        "ти Боріна жена",
+        "драчун, нє дєрісь больше",
+        "дуб-дубовий, нє ти звісно... ти жє сонлнєчний",
+        "єврєй",
+       "нє єврєй",
+        "не расіст"
+    ];
 
-        case "whoami":
-            print("YOU ARE JUST ANOTHER VISITOR...");
-            break;
+    const randomSecret = Math.floor(Math.random() * secrets.length);
+
+    print(secrets[randomSecret]);
+    break;
 
     case "secret": {
     const secrets = [
