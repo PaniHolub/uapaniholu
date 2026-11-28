@@ -129,7 +129,7 @@ a {
 
     <div class="header">
         <b>PANIHOLUB TERMINAL v1.1</b>
-        <span>██████████████▓▓▒ПРАЦЮЄ</span>
+        <span>ПРАЦЮЄ</span>
     </div>
 
     <div id="output">▶Вітаю 
@@ -194,6 +194,7 @@ whoami   - хто ти, бліін?
             print("та прівєт, прівєт.");
             break;
           
+
 case "whoami": {
     const whoami = [
         "ГНОМ.",
@@ -211,16 +212,17 @@ case "whoami": {
         "драчун, нє дєрісь больше",
         "дуб-дубовий, нє ти звісно... ти жє сонлнєчний",
         "єврєй",
-       "нє єврєй",
+        "нє єврєй",
         "не расіст"
     ];
 
-    const randomSecret = Math.floor(Math.random() * secrets.length);
+    const randomWho = Math.floor(Math.random() * whoami.length);
 
-    print(secrets[randomSecret]);
+    print(whoami[randomWho]);
     break;
+}
 
-    case "secret": {
+case "secret": {
     const secrets = [
         "бєз абід,ти малєнькій гном.",
         "прикінь, ти сьогодні в'їбешся в парожек.",
@@ -246,10 +248,10 @@ case "whoami": {
     break;
 }
 
-   
-        case "clear":
-            output.textContent = "";
-            return;
+case "clear":
+    output.textContent = "";
+    return;
+
 
         case "":
             return;
