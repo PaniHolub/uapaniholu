@@ -7,6 +7,7 @@
 <title>ОПИТУВАННЯ.EXE</title>
 
 <style>
+
 /* ===== ОСНОВНІ НАЛАШТУВАННЯ ===== */
 
 * {
@@ -43,7 +44,9 @@ h1, h2 {
     text-align: center;
 }
 
-#screen {
+#start-screen,
+#result-screen,
+#quiz-screen {
     text-align: center;
 }
 
@@ -66,8 +69,12 @@ button:hover {
     transform: scale(1.02);
 }
 
+button:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
 #progress {
-    text-align: center;
     color: #b99cdb;
     margin-bottom: 20px;
 }
@@ -106,6 +113,19 @@ button:hover {
     margin: 25px 0;
 }
 
+body.boss-mode .container {
+    border-color: #ff2929;
+}
+
+body.boss-mode button {
+    border-color: #ff5555;
+    background: #400d0d;
+}
+
+body.boss-mode button:hover {
+    background: #8b1717;
+}
+
 </style>
 </head>
 
@@ -116,40 +136,50 @@ button:hover {
     <!-- СТАРТОВИЙ ЕКРАН -->
 
     <div id="start-screen">
+
         <h1>KNOWLEDGE.EXE</h1>
+
         <p>Ти готовий перевірити свої знання?</p>
         <p>10 запитань. 1 шанс. Ніяких гарантій.</p>
+
         <button onclick="startQuiz()">START</button>
+
     </div>
+
 
     <!-- ЕКРАН ВІКТОРИНИ -->
 
     <div id="quiz-screen" class="hidden">
 
-        <div id="прогрес"></div>
+        <div id="progress"></div>
 
-        <h2 id="boss-labe"></h2>
+        <h2 id="boss-label"></h2>
 
-        <div id="питання"></div>
+        <div id="question"></div>
 
-        <div id="відповіді"></div>
+        <div id="answers"></div>
 
         <div id="feedback"></div>
 
     </div>
 
+
     <!-- ФІНАЛЬНИЙ ЕКРАН -->
 
     <div id="result-screen" class="hidden">
-        <h1>ТЕСТ ЗАВЕРЕШЕНО</h1>
+
+        <h1>ТЕСТ ЗАВЕРШЕНО</h1>
 
         <p>Твій результат:</p>
+
         <h2 id="score"></h2>
 
         <p>Твоє офіційне звання:</p>
+
         <div id="rank"></div>
 
-        <button onclick="restartQuiz()">спробувати знову</button>
+        <button onclick="restartQuiz()">СПРОБУВАТИ ЗНОВУ</button>
+
     </div>
 
 </div>
@@ -161,7 +191,7 @@ button:hover {
    НАЛАШТУВАННЯ ВІКТОРИНИ
 ================================= */
 
-// СЮДИ ВСТАВЛЯЄШ СВОЇ ПИТАННЯ
+// СЮДИ МОЖНА ДОДАВАТИ НОВІ ПИТАННЯ
 
 const questions = [
 
@@ -228,11 +258,16 @@ const questions = [
     {
         question: "БОССС ФАЙТ-який в мене колір бампера",
         answers: [
-            "маренговий", "сонячний",
-            "гумігут", "електро",
-            "багряний", "пурпурний",
-            "в тепе немає бампера", "червоний",
-            "ультрамариновий", "амарантовий "
+            "маренговий",
+            "сонячний",
+            "гумігут",
+            "електро",
+            "багряний",
+            "пурпурний",
+            "в тепе немає бампера",
+            "червоний",
+            "ультрамариновий",
+            "амарантовий "
         ],
         correct: 8
     },
@@ -240,11 +275,16 @@ const questions = [
     {
         question: "БОС ФАЙТ-де я живу?",
         answers: [
-            "на вулиці", "на металобазі",
-            "в бараках на краю міста", "у пентхаусі в Нью Йоркє",
-            "в пещері", "Варіант 6",
-            "будинку", "Варіант 8",
-            "мене не існує", "в багажніку"
+            "на вулиці",
+            "на металобазі",
+            "в бараках на краю міста",
+            "у пентхаусі в Нью Йоркє",
+            "в пещері",
+            "Варіант 6",
+            "будинку",
+            "Варіант 8",
+            "мене не існує",
+            "в багажніку"
         ],
         correct: 2
     },
@@ -252,11 +292,16 @@ const questions = [
     {
         question: "БОС ФАЙТ-які метали ржавіють?",
         answers: [
-            "золото", "Варіант 2",
-            "мідь", "платина",
-            "сталь", "срібло",
-            "алюміній", "титан",
-            "латунь", "нікель"
+            "золото",
+            "Варіант 2",
+            "мідь",
+            "платина",
+            "сталь",
+            "срібло",
+            "алюміній",
+            "титан",
+            "латунь",
+            "нікель"
         ],
         correct: 5
     },
@@ -264,11 +309,16 @@ const questions = [
     {
         question: "БОС ФАЙТ-ящо тебе вкусить мій пес, що з тобою відбудеться?",
         answers: [
-            "ти перетворишся на пінгвіна", "помреш",
-            "нічого", "станеш голубом",
-            "в тебе немає пса", "ти зїси пса",
-            "хз, я вже не знаю що придумати", "станеш людоящером",
-            "заразишся сказом", "захочеш погодуварти цю блядь"
+            "ти перетворишся на пінгвіна",
+            "помреш",
+            "нічого",
+            "станеш голубом",
+            "в тебе немає пса",
+            "ти зїси пса",
+            "хз, я вже не знаю що придумати",
+            "станеш людоящером",
+            "заразишся сказом",
+            "захочеш погодуварти цю блядь"
         ],
         correct: 0
     },
@@ -276,11 +326,16 @@ const questions = [
     {
         question: "ББОС ФФАЙТ-ггав, гргргргррг ггав?",
         answers: [
-            "гав", "гга",
-            "ггіф", "гол",
-            "г", "ггусь",
-            "рггрргргр", "ргрг гав",
-            "ггав.", "го"
+            "гав",
+            "гга",
+            "ггіф",
+            "гол",
+            "г",
+            "ггусь",
+            "рггрргргр",
+            "ргрг гав",
+            "ггав.",
+            "го"
         ],
         correct: 9
     }
@@ -302,12 +357,17 @@ const ranks = [
 
 
 /* =================================
-   ЛОГІКА ВІКТОРИНИ
+   ЗМІННІ
 ================================= */
 
 let currentQuestion = 0;
 let score = 0;
 let locked = false;
+
+
+/* =================================
+   ЗАПУСК ВІКТОРИНИ
+================================= */
 
 function startQuiz() {
 
@@ -316,12 +376,19 @@ function startQuiz() {
     locked = false;
 
     document.getElementById("start-screen").classList.add("hidden");
+
     document.getElementById("result-screen").classList.add("hidden");
+
     document.getElementById("quiz-screen").classList.remove("hidden");
 
     showQuestion();
+
 }
 
+
+/* =================================
+   ПОКАЗ ПИТАННЯ
+================================= */
 
 function showQuestion() {
 
@@ -334,7 +401,9 @@ function showQuestion() {
     document.body.classList.toggle("boss-mode", boss);
 
     document.getElementById("boss-label").innerHTML =
-        boss ? '<div class="boss-title">😡 BOSS FIGHT 😡</div>' : "ROUND 1";
+        boss
+        ? '<div class="boss-title">😡 BOSS FIGHT 😡</div>'
+        : "ROUND 1";
 
     document.getElementById("progress").textContent =
         "QUESTION " + (currentQuestion + 1) + " / " + questions.length;
@@ -344,6 +413,7 @@ function showQuestion() {
     document.getElementById("feedback").textContent = "";
 
     const answersDiv = document.getElementById("answers");
+
     answersDiv.innerHTML = "";
 
     q.answers.forEach((answer, index) => {
@@ -361,6 +431,10 @@ function showQuestion() {
 }
 
 
+/* =================================
+   ПЕРЕВІРКА ВІДПОВІДІ
+================================= */
+
 function checkAnswer(index) {
 
     if (locked) return;
@@ -370,6 +444,12 @@ function checkAnswer(index) {
     const q = questions[currentQuestion];
 
     const feedback = document.getElementById("feedback");
+
+    const buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
 
     if (index === q.correct) {
 
@@ -390,7 +470,9 @@ function checkAnswer(index) {
         if (currentQuestion < questions.length) {
 
             // ПЕРЕД BOSS FIGHT
+
             if (currentQuestion === 5) {
+
                 document.getElementById("question").textContent =
                     "Ти чо думав, що це все?";
 
@@ -404,6 +486,7 @@ function checkAnswer(index) {
                     "FINAL STAGE";
 
                 return;
+
             }
 
             showQuestion();
@@ -428,6 +511,7 @@ function showResult() {
     document.body.classList.remove("boss-mode");
 
     document.getElementById("quiz-screen").classList.add("hidden");
+
     document.getElementById("result-screen").classList.remove("hidden");
 
     document.getElementById("score").textContent =
@@ -450,6 +534,7 @@ function showResult() {
 function restartQuiz() {
 
     document.getElementById("result-screen").classList.add("hidden");
+
     document.getElementById("start-screen").classList.remove("hidden");
 
     document.body.classList.remove("boss-mode");
