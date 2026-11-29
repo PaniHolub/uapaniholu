@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОПИТУВАННЯ.EXE</title>
+
+<style>
+/* ===== ОСНОВНІ НАЛАШТУВАННЯ ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #100b18;
+    color: white;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.4s;
+}
+
+body.boss-mode {
+    background: #850000;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    background: #1c1528;
+    border: 2px solid #7950a8;
+    box-shadow: 0 0 25px #000;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+#screen {
+    text-align: center;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #30213f;
+    color: white;
+    border: 1px solid #9c70c9;
+    font-family: monospace;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #684397;
+    transform: scale(1.02);
+}
+
+#progress {
+    text-align: center;
+    color: #b99cdb;
+    margin-bottom: 20px;
+}
+
+#question {
+    margin: 30px 0;
+    font-size: 21px;
+}
+
+#feedback {
+    min-height: 25px;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.boss-title {
+    color: #ff2929;
+    font-size: 35px;
+    animation: shake 0.3s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+}
+
+#rank {
+    font-size: 26px;
+    color: #d8a6ff;
+    margin: 25px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- СТАРТОВИЙ ЕКРАН -->
+
+    <div id="start-screen">
+        <h1>KNOWLEDGE.EXE</h1>
+        <p>Ти готовий перевірити свої знання?</p>
+        <p>10 запитань. 1 шанс. Ніяких гарантій.</p>
+        <button onclick="startQuiz()">START</button>
+    </div>
+
+    <!-- ЕКРАН ВІКТОРИНИ -->
+
+    <div id="quiz-screen" class="hidden">
+
+        <div id="прогрес"></div>
+
+        <h2 id="boss-labe"></h2>
+
+        <div id="питання"></div>
+
+        <div id="відповіді"></div>
+
+        <div id="feedback"></div>
+
+    </div>
+
+    <!-- ФІНАЛЬНИЙ ЕКРАН -->
+
+    <div id="result-screen" class="hidden">
+        <h1>ТЕСТ ЗАВЕРЕШЕНО</h1>
+
+        <p>Твій результат:</p>
+        <h2 id="score"></h2>
+
+        <p>Твоє офіційне звання:</p>
+        <div id="rank"></div>
+
+        <button onclick="restartQuiz()">спробувати знову</button>
+    </div>
+
+</div>
+
+
+<script>
+
+/* =================================
+   НАЛАШТУВАННЯ ВІКТОРИНИ
+================================= */
+
+// СЮДИ ВСТАВЛЯЄШ СВОЇ ПИТАННЯ
+
+const questions = [
+
+    // ===== ПЕРШИЙ РАУНД =====
+
+    {
+        question: "скільки пальців у котів?",
+        answers: [
+            "4",
+            "2",
+            "3",
+            "0"
+        ],
+        correct: 3
+    },
+
+    {
+        question: "як мене звуть?",
+        answers: [
+            "БОХ",
+            "Оптімус Прайм",
+            "Груда металалома",
+            "Тайлер Дерден"
+        ],
+        correct: 3
+    },
+
+    {
+        question: "скільки кладуть кетчупа в шубу?",
+        answers: [
+            "много",
+            "не кладуть",
+            "мало",
+            "я не ношу шубу.ХЗ"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "вер іс май...",
+        answers: [
+            "майонез",
+            "майн",
+            "майка",
+            "маінд"
+        ],
+        correct: 3
+    },
+
+    {
+        question: "хто такий Тукс?",
+        answers: [
+            "мій домашній пінгвін",
+            "пивозавр такий",
+            "нащадок світлого майбутнього",
+            "тюлєнь якийсь"
+        ],
+        correct: 0
+    },
+
+
+    // ===== BOSS FIGHT =====
+
+    {
+        question: "БОССС ФАЙТ-який в мене колір бампера",
+        answers: [
+            "маренговий", "сонячний",
+            "гумігут", "електро",
+            "багряний", "пурпурний",
+            "в тепе немає бампера", "червоний",
+            "ультрамариновий", "амарантовий "
+        ],
+        correct: 8
+    },
+
+    {
+        question: "БОС ФАЙТ-де я живу?",
+        answers: [
+            "на вулиці", "на металобазі",
+            "в бараках на краю міста", "у пентхаусі в Нью Йоркє",
+            "в пещері", "Варіант 6",
+            "будинку", "Варіант 8",
+            "мене не існує", "в багажніку"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "БОС ФАЙТ-які метали ржавіють?",
+        answers: [
+            "золото", "Варіант 2",
+            "мідь", "платина",
+            "сталь", "срібло",
+            "алюміній", "титан",
+            "латунь", "нікель"
+        ],
+        correct: 5
+    },
+
+    {
+        question: "БОС ФАЙТ-ящо тебе вкусить мій пес, що з тобою відбудеться?",
+        answers: [
+            "ти перетворишся на пінгвіна", "помреш",
+            "нічого", "станеш голубом",
+            "в тебе немає пса", "ти зїси пса",
+            "хз, я вже не знаю що придумати", "станеш людоящером",
+            "заразишся сказом", "захочеш погодуварти цю блядь"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "ББОС ФФАЙТ-ггав, гргргргррг ггав?",
+        answers: [
+            "гав", "гга",
+            "ггіф", "гол",
+            "г", "ггусь",
+            "рггрргргр", "ргрг гав",
+            "ггав.", "го"
+        ],
+        correct: 9
+    }
+
+];
+
+
+/* =================================
+   СИСТЕМА ЗВАНЬ
+================================= */
+
+const ranks = [
+    { min: 0, max: 2, name: "☠︎ ГНОМ В ТРУСІКАХ" },
+    { min: 3, max: 4, name: "✔︎ АГРИЗОК" },
+    { min: 5, max: 6, name: "⚔︎ НАШ СЛОН" },
+    { min: 7, max: 8, name: "𖣯 ПОВАЖНИЙ ЧЄБУРЄК" },
+    { min: 9, max: 10, name: "༒ ВОЛОДАР ПІДВАЛУ" }
+];
+
+
+/* =================================
+   ЛОГІКА ВІКТОРИНИ
+================================= */
+
+let currentQuestion = 0;
+let score = 0;
+let locked = false;
+
+function startQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+    locked = false;
+
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+
+    showQuestion();
+}
+
+
+function showQuestion() {
+
+    locked = false;
+
+    const q = questions[currentQuestion];
+
+    const boss = currentQuestion >= 5;
+
+    document.body.classList.toggle("boss-mode", boss);
+
+    document.getElementById("boss-label").innerHTML =
+        boss ? '<div class="boss-title">😡 BOSS FIGHT 😡</div>' : "ROUND 1";
+
+    document.getElementById("progress").textContent =
+        "QUESTION " + (currentQuestion + 1) + " / " + questions.length;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("feedback").textContent = "";
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index);
+
+        answersDiv.appendChild(button);
+
+    });
+
+}
+
+
+function checkAnswer(index) {
+
+    if (locked) return;
+
+    locked = true;
+
+    const q = questions[currentQuestion];
+
+    const feedback = document.getElementById("feedback");
+
+    if (index === q.correct) {
+
+        score++;
+
+        feedback.textContent = "CORRECT! +1 POINT";
+
+    } else {
+
+        feedback.textContent = "WRONG ANSWER. LMAO.";
+
+    }
+
+    setTimeout(() => {
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+
+            // ПЕРЕД BOSS FIGHT
+            if (currentQuestion === 5) {
+                document.getElementById("question").textContent =
+                    "Ти чо думав, що це все?";
+
+                document.getElementById("answers").innerHTML =
+                    '<button onclick="showQuestion()">FACE THE BOSS</button>';
+
+                document.getElementById("boss-label").innerHTML =
+                    '<div class="boss-title">⚠ WARNING ⚠</div>';
+
+                document.getElementById("progress").textContent =
+                    "FINAL STAGE";
+
+                return;
+            }
+
+            showQuestion();
+
+        } else {
+
+            showResult();
+
+        }
+
+    }, 900);
+
+}
+
+
+/* =================================
+   ФІНАЛ
+================================= */
+
+function showResult() {
+
+    document.body.classList.remove("boss-mode");
+
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    const rank = ranks.find(r =>
+        score >= r.min && score <= r.max
+    );
+
+    document.getElementById("rank").textContent =
+        rank ? rank.name : "UNKNOWN CREATURE";
+
+}
+
+
+/* =================================
+   ПОВТОРНИЙ ЗАПУСК
+================================= */
+
+function restartQuiz() {
+
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("start-screen").classList.remove("hidden");
+
+    document.body.classList.remove("boss-mode");
+
+}
+
+</script>
+
+</body>
+</html>
