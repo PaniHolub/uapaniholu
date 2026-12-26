@@ -50,25 +50,27 @@ body {
 
 /* Шпалери */
 
-.wallpaper-1 {
+/* Шпалери */
+
+#desktop.wallpaper-1 {
     background-image: url("images/fooon.png");
     background-size: cover;
     background-position: center;
 }
 
-.wallpaper-2 {
+#desktop.wallpaper-2 {
     background-image: url("images/bacgraund1.png");
     background-size: cover;
     background-position: center;
 }
 
-.wallpaper-3 {
+#desktop.wallpaper-3 {
     background-image: url("images/backgraund2.png");
     background-size: cover;
     background-position: center;
 }
 
-.wallpaper-4 {
+#desktop.wallpaper-4 {
     background-image: url("images/background67.png");
     background-size: cover;
     background-position: center;
@@ -745,10 +747,19 @@ function closeMenu() {
 
 // Шпалери
 
-function setWallpaper(number) {
-    desktop.className = "wallpaper-"+number;
-    localStorage.setItem("ph-wallpaper",number);
-    beep(700,0.1);
+    function setWallpaper(number) {
+    desktop.classList.remove(
+        "wallpaper-1",
+        "wallpaper-2",
+        "wallpaper-3",
+        "wallpaper-4"
+    );
+
+    desktop.classList.add("wallpaper-" + number);
+
+    localStorage.setItem("ph-wallpaper", number);
+
+    beep(700, 0.1);
 }
 
 // Годинник
