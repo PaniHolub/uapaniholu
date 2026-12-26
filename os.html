@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PANIHOLUB OS</title>
+<title>мій пк</title>
 <link rel="icon" href="images/favico.png">
 
 <style>
@@ -51,29 +51,27 @@ body {
 /* Шпалери */
 
 .wallpaper-1 {
-    background-image:
-    radial-gradient(ellipse at center, #25102f, #08060d 75%);
+    background-image: url("images/fooon.png");
+    background-size: cover;
+    background-position: center;
 }
 
 .wallpaper-2 {
-    background-image:
-    linear-gradient(135deg,#001a13,#08060d,#18001d);
+    background-image: url("images/bacgraund1.png");
+    background-size: cover;
+    background-position: center;
 }
 
 .wallpaper-3 {
-    background-image:
-    repeating-linear-gradient(
-        45deg,
-        #130b1b 0px,
-        #130b1b 10px,
-        #201027 10px,
-        #201027 20px
-    );
+    background-image: url("images/backgraund2.png");
+    background-size: cover;
+    background-position: center;
 }
 
 .wallpaper-4 {
-    background-image:
-    radial-gradient(circle at 30% 40%,#16452b,#08060d 65%);
+    background-image: url("images/background67.png");
+    background-size: cover;
+    background-position: center;
 }
 
 /* Ефект CRT */
@@ -131,10 +129,12 @@ body {
     border: 1px dotted var(--purple);
 }
 
-.desktop-icon .emoji {
-    font-size: 30px;
+.desktop-icon img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
     display: block;
-    margin-bottom: 5px;
+    margin: 0 auto 5px;
 }
 
 .desktop-icon span:last-child {
@@ -361,36 +361,36 @@ body {
 
 <div id="icons">
 
-    <div class="desktop-icon" ondblclick="openWindow('files')">
-        <span class="emoji">📁</span>
-        <span>MY FILES</span>
-    </div>
+  <div class="desktop-icon" ondblclick="openWindow('files')">
+    <img src="gif/пк.gif" alt="">
+    <span>компуктер</span>
+</div>
 
     <div class="desktop-icon" ondblclick="openWindow('diary')">
         <span class="emoji">📄</span>
-        <span>diary.txt</span>
+        <span>файли Епштейна.txt</span>
     </div>
 
-    <div class="desktop-icon" ondblclick="openWindow('music')">
-        <span class="emoji">🎵</span>
-        <span>MUSIC</span>
-    </div>
+   <div class="desktop-icon" ondblclick="openWindow('files')">
+    <img src="gif/муз.gif" alt="">
+    <span>музика</span>
+</div>
 
-    <div class="desktop-icon" ondblclick="openWindow('terminal')">
-        <span class="emoji">⌨️</span>
-        <span>TERMINAL</span>
-    </div>
+<div class="desktop-icon" ondblclick="openWindow('files')">
+    <img src="gif/термінал.gif" alt="">
+    <span>термінатор</span>
+</div>
 
     <div class="desktop-icon" ondblclick="openWindow('trash')">
         <span class="emoji">🗑️</span>
-        <span>TRASH</span>
+        <span>мусорка</span>
     </div>
 
-    <div class="desktop-icon" ondblclick="openWindow('secret')">
-        <span class="emoji">💀</span>
-        <span>???</span>
-    </div>
-
+<div class="desktop-icon" ondblclick="openWindow('files')">
+    <img src="gif/fier.gif" alt="">
+    <span>...</span>
+</div>
+    
     <div class="desktop-icon" ondblclick="openWindow('settings')">
         <span class="emoji">⚙️</span>
         <span>SETTINGS</span>
@@ -401,7 +401,7 @@ body {
 <div id="windows"></div>
 
 <div id="start-menu">
-    <h3 style="color:#c77dff">PANIHOLUB OS</h3>
+    <h3 style="color:#c77dff">мій пк</h3>
     <button onclick="openWindow('files')">📁 My files</button>
     <button onclick="openWindow('terminal')">⌨️ Terminal</button>
     <button onclick="openWindow('settings')">⚙️ Settings</button>
@@ -445,16 +445,15 @@ diary: {
 title: "diary.txt - NOTEPAD",
 content: `
 <h3>PERSONAL DIARY</h3>
-<p>Привіт, незнайомцю.</p>
-<p>Якщо ти це читаєш, значить, ти знайшов мій комп'ютер.</p>
-<p>Тут немає нічого особливого.</p>
-<p>Принаймні, я так думаю.</p>
-<p style="color:#c77dff">Не довіряй файлам із дивними назвами.</p>
+<p>Пр, дивно що хоч хтось сюди зайшов.</p>
+<p>Мені дуже приємно буде якщо ти чисто символічно скинеш мені 1...тисячу...євро❤︎❤︎❤︎</p>
+<p>Гадаю тобі сподобається мій блядський комп'ютер.</p>
+<p style="color:#c77dff">Не довіряй файлам із дивними назвами пххпхпхпх.</p>
 `
 },
 
 music: {
-title: "MUSIC PLAYER",
+title: "мизичний програвач",
 content: `
 <h3>♫ MY PLAYLIST</h3>
 <p>01. Metallica</p>
@@ -469,7 +468,7 @@ content: `
 readme: {
 title: "README.txt",
 content: `
-<h3>WELCOME TO PANIHOLUB OS</h3>
+<h3>Вітаю в блядському пк</h3>
 <p>Версія: 0.9.4</p>
 <p>Розробник: PANIHOLUB</p>
 <p>Система працює нестабільно.</p>
