@@ -108,6 +108,50 @@
 
 }
 
+       /* ВЕЛИКИЙ ПЕРЕГЛЯД ФОТО */
+
+.photo img {
+    cursor: zoom-in;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    border: 1px solid #8b00ff;
+    box-shadow: 0 0 30px #8b00ff;
+    cursor: zoom-out;
+}
+
+.lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    color: #ff7de9;
+    font-size: 40px;
+    cursor: pointer;
+}
 </style>
 </head>
 
@@ -128,18 +172,18 @@
 
     <div class="photo">
         <img src="photos/вайб.png">
-        <p>⛧ вайб</p>
+        <p>⛧ брбрбр</p>
     </div>
 
 
     <div class="photo">
         <img src="photos/оптімус.png">
-        <p>♡ оптімус</p>
+        <p>♡ опіумус</p>
     </div>
 
     <div class="photo">
-        <img src="photos/arbus.png">
-        <p>⛤ Арбуз?</p>
+        <img src="photos/yoyo.png">
+        <p>⛤ кішЕчка</p>
     </div>
 
 </div>
@@ -147,6 +191,33 @@
 <a href="index.html" class="back">
 ← назад на головну
 </a>
+<div class="lightbox" id="lightbox">
+    <span class="close" onclick="closePhoto()">×</span>
+    <img id="bigPhoto">
+</div>
 
+<script>
+const lightbox = document.getElementById("lightbox");
+const bigPhoto = document.getElementById("bigPhoto");
+
+document.querySelectorAll(".photo img").forEach(photo => {
+    photo.onclick = () => {
+        bigPhoto.src = photo.src;
+        lightbox.classList.add("active");
+    };
+});
+
+function closePhoto() {
+    lightbox.classList.remove("active");
+}
+
+lightbox.onclick = (e) => {
+    if (e.target !== bigPhoto) closePhoto();
+};
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePhoto();
+});
+</script>
 </body>
 </html>
