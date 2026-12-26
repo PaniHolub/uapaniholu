@@ -1,93 +1,196 @@
+```html
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<title>XD</title>
-</head>
+<meta name="description" content="Мої соціальні мережі">
+<title>♡ МОЇ СОЦМЕРЕЖІ ♡</title>
 
-<body style="background:#080008;color:#d8a7ff;font-family:monospace;text-align:center;">
+<link rel="icon" type="image/png" href="images/favico.png">
 
-<h1>♡ МОЇ СОЦМЕРЕЖІ ♡</h1>
-
-  <link rel="icon" type="image/png" href="images/favico.png">
- <style>
-
-       * {
+<style>
+* {
     box-sizing: border-box;
     cursor: url("./images/cursorLOVE.png") 5 5, auto;
 }
-   </style>
-   
-<p>мєня нігдє нєт,і даже тут:</p>
-  <p>
-  ці посилання на сайти якими я користуюся
-  </p>
 
-<div style="
+body {
+    margin: 0;
+    padding: 40px 15px;
+ background: url("images/background67.png") center center / cover fixed no-repeat;
+    color: #ffb3b3;
+    font-family: monospace;
+    text-align: center;
+}
+
+/* Загальний контейнер */
+.main {
+    max-width: 650px;
     margin: 30px auto;
+}
+
+/* Окремі квадрати для написів */
+.text-box {
+    border: 2px solid #8b0000;
+    background: #180000;
+    padding: 15px;
+    margin: 15px auto;
+    box-shadow: 0 0 12px #650000;
+}
+
+/* Заголовок */
+h1 {
+    color: #ff3030;
+    font-size: 27px;
+    text-shadow: 0 0 12px red;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+/* Текст */
+p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e8a0a0;
+}
+
+/* Окремий квадрат посилань */
+.links-box {
+    border: 2px solid #ff2020;
+    background: #140000;
     padding: 25px;
-    max-width: 500px;
-    border: 1px solid #7b20b5;
-    box-shadow: 0 0 15px #7b20b5;
-    background:#100016;
-">
+    margin: 25px auto;
+    box-shadow: 0 0 20px #8b0000;
+}
 
-<p>
-<a href="https://www.instagram.com/paniholub?igsi=MWdvbjFiMDdidWc5NA%3D%3D" target="_blank"
-style="color:#ff7de9;font-size:20px;">
-♡ Instagram
-</a>
-</p>
+/* Кожне посилання */
+.link-item {
+    display: block;
+    border: 1px solid #750000;
+    background: #240000;
+    padding: 14px;
+    margin: 12px 0;
+    color: #ff5555;
+    font-size: 19px;
+    text-decoration: none;
+    transition: 0.2s;
+}
 
-<p>
-<a href="ТУТ_ПОСИЛАННЯ" target="_blank"
-style="color:#ff7de9;font-size:20px;">
-♡ Telegram
-</a>
-</p>
+.link-item:hover {
+    background: #500000;
+    color: white;
+    border-color: #ff3333;
+    box-shadow: 0 0 15px red;
+    transform: scale(1.03);
+}
 
-<p>
-<a href="https://archive.org/details/@user035440/favorites" target="_blank"
-style="color:#ff7de9;font-size:20px;">
-♡ Internet Archive
-</a>
-</p>
-  <P>
-    <a href="tetris.html"
-    style="color:#ff7de9;font-size:20px;">
-  ♡ НЕ НАТИСКАТЬ111
-</a>
- 
-  </P>
-<a href="https://wiby.org/" target="_blank"
-style="color:#ff7de9;font-size:20px;">
-♡ Wiby
-</a>
-</p>
-  
+/* Кнопка назад */
+.back {
+    display: inline-block;
+    border: 1px solid #8b0000;
+    background: #180000;
+    padding: 12px 20px;
+    color: #ff5555;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.back:hover {
+    background: #500000;
+    color: white;
+    box-shadow: 0 0 12px red;
+}
+
+/* Адаптація */
+@media (max-width: 500px) {
+    h1 {
+        font-size: 21px;
+    }
+
+    .main {
+        width: 100%;
+    }
+
+    .links-box {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="text-box">
+        <h1>♡ МОЇ СОЦМЕРЕЖІ ♡</h1>
+    </div>
+
+    <div class="text-box">
+        <p>мєня нігдє нєт, і даже тут:</p>
+    </div>
+
+    <div class="text-box">
+        <p>ці посилання на сайти, якими я користуюся</p>
+    </div>
+
+    <!-- КВАДРАТ З ПОСИЛАННЯМИ -->
+    <div class="links-box">
+
+        <a class="link-item"
+        href="https://www.instagram.com/paniholub?igsi=MWdvbjFiMDdidWc5NA%3D%3D"
+        target="_blank">
+        ♡ Instagram
+        </a>
+
+        <a class="link-item"
+        href="ТУТ_ПОСИЛАННЯ"
+        target="_blank">
+        ♡ Telegram
+        </a>
+
+        <a class="link-item"
+        href="https://archive.org/details/@user035440/favorites"
+        target="_blank">
+        ♡ Internet Archive
+        </a>
+
+        <a class="link-item" href="tetris.html">
+        ♡ НЕ НАТИСКАТЬ111
+        </a>
+
+        <a class="link-item"
+        href="https://wiby.org/"
+        target="_blank">
+        ♡ Wiby
+        </a>
+
+    </div>
+
+    <div class="text-box">
+        <a class="back" href="index.html">
+        ← назад на головну
+        </a>
+    </div>
+
 </div>
 
-<a href="index.html" style="color:#ff7de9;">
-← назад на головну
-</a>
-
-    <!-- ===== СЕКРЕТНА ПАСХАЛКА ===== -->
-
+<!-- СЕКРЕТНА ПАСХАЛКА -->
 <video id="secretVideo"
-       src="ya.mp4"
-       style="
-       display:none;
-       position:fixed;
-       top:50%;
-       left:50%;
-       transform:translate(-50%, -50%);
-       width:400px;
-       z-index:9999;
-       ">
+    src="ya.mp4"
+    style="
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:400px;
+    max-width:90%;
+    z-index:9999;
+    ">
 </video>
 
 <script>
-
 let secretCode = "тая";
 let input = "";
 
@@ -119,11 +222,9 @@ document.addEventListener("keydown", function(event) {
 
         input = "";
     }
-
 });
-
 </script>
 
 </body>
-   
 </html>
+```
