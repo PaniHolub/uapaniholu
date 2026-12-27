@@ -458,11 +458,145 @@ music: {
 title: "мизичний програвач",
 content: `
 <h3>♫ MY PLAYLIST</h3>
-<p>01. Metallica</p>
-<p>02. Deftones</p>
-<p>03. System of a Down</p>
-<p>04. Type O Negative</p>
-<p>05. Unknown track</p>
+<div class="music-line">
+
+    <img src="./gif/girl3.gif" alt="">
+
+    <p>♫ зара слухаю таку імбу, прям блека́ч уффф ♫</p>
+
+    <img src="gif/girl4.gif" alt="">
+
+</div>
+
+
+<div class="playlist">
+
+    <div class="track">
+        <span class="track-name">01. Yello</span>
+        <audio controls>
+            <source src="music/Yello.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="track">
+        <span class="track-name">02. 229</span>
+        <audio controls>
+            <source src="music/229.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="track">
+        <span class="track-name">03. ХЗВ КЛИЧКО</span>
+        <audio controls>
+            <source src="music/ХЗВ КЛИЧКО.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="track">
+        <span class="track-name">04. My Cat Jack Off Jill</span>
+        <audio controls>
+            <source src="music/My Cat Jack Off Jill.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="track">
+        <span class="track-name">05. MFGreenGrey</span>
+        <audio controls>
+            <source src="music/MFGreenGrey.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="track">
+        <span class="track-name">06. ОРЕСТ ЛЮТИЙ котлети з онука</span>
+        <audio controls>
+            <source src="music/ОРЕСТ ЛЮТИЙ котлети з онука.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="track">
+        <span class="track-name">07. Моя планета Фліт</span>
+        <audio controls>
+            <source src="music/Моя планета Фліт.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="track">
+        <span class="track-name">08. Californication-Red Hot Chili Peppers</span>
+        <audio controls>
+            <source src="music/Californication-Red Hot Chili Peppers.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+     <div class="track">
+        <span class="track-name">09. Messages from the Stars -The Rah Band</span>
+        <audio controls>
+            <source src="music/Messages from the Stars -The Rah Band.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+     <div class="track">
+        <span class="track-name">10. Miss Construction-Hass Und Liebe</span>
+        <audio controls>
+            <source src="music/Miss Construction-Hass Und Liebe.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+     <div class="track">
+        <span class="track-name">11. Nirvana-Lake Of Fire</span>
+        <audio controls>
+            <source src="music/Nirvana-Lake Of Fire.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+     <div class="track">
+        <span class="track-name">12. The Sisters Of Mercy-Lucretia My...</span>
+        <audio controls>
+            <source src="music/The Sisters Of Mercy-Lucretia My.. чото там.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+     <div class="track">
+        <span class="track-name">12. Крихітка Цахес - Вменеємен</span>
+        <audio controls>
+            <source src="music/Крихітка Цахес - Вменеємен.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="track">
+        <span class="track-name">13. ЗЕ ЕНД...</span>
+    </div>
+
+</div>
+
+
+<!-- ОКРЕМИЙ КВАДРАТ ДЛЯ ПОСИЛАННЯ І КОМЕНТАРІВ -->
+
+<div class="bottom-box">
+
+    <a href="index.html" class="back">
+        ← назад на головну
+    </a>
+
+    <div id="comments">
+
+        <h2>♡ КОМЕНТАРІ ♡</h2>
+
+        <textarea
+            id="commentText"
+            placeholder="Напиши щось..."
+        ></textarea>
+
+        <br>
+
+        <button onclick="addComment()">
+            Відправити
+        </button>
+
+        <div id="commentList"></div>
+
+    </div>
+
+</div>
+
 <button onclick="beep()">▶ TEST SYSTEM SOUND</button>
 `
 },
@@ -471,7 +605,7 @@ readme: {
 title: "README.txt",
 content: `
 <h3>Вітаю в блядському пк</h3>
-<p>Версія: 0.9.4</p>
+<p>Версія: 0.9.5</p>
 <p>Розробник: PANIHOLUB</p>
 <p>Система працює нестабільно.</p>
 <p>Не натискай усе підряд.</p>
@@ -484,18 +618,18 @@ content: `
 <h3>🗑️ RECYCLE BIN</h3>
 <p>3 objects found.</p>
 <p>old_memories.txt</p>
-<p>unfinished_projects.dat</p>
-<p>something_i_shouldnt_have_seen.exe</p>
-<button onclick="fakeError()">RESTORE ALL</button>
+<p>залупа.dat</p>
+<p>system32.exe</p>
+<button onclick="Error()">RESTORE ALL</button>
 `
 },
 
 secret: {
-title: "hidden.dat",
+title: "sup.dat",
 content: `
 <h3 style="color:#ff5555">ACCESS GRANTED</h3>
-<p>Ти знайшов прихований файл.</p>
-<p>Але це ще не все.</p>
+<p>це дуже секретний файл.</p>
+<p>Але це ще не все, їх тут стає все більше і більше.</p>
 <p>Спробуй написати в терміналі:</p>
 <p style="color:#c77dff">help</p>
 `
@@ -516,7 +650,7 @@ terminal: {
 title: "TERMINAL.EXE",
 content: `
 <div id="terminal-output">PANIHOLUB TERMINAL [Version 0.9.4]
-Type 'help' for commands.
+напиши 'help' щоб побачити команди.
 
 </div>
 <div style="display:flex;gap:5px">
@@ -531,15 +665,15 @@ title: "SYSTEM SETTINGS",
 content: `
 <h3>DISPLAY SETTINGS</h3>
 <p>Choose wallpaper:</p>
-<button onclick="setWallpaper(1)">PURPLE VOID</button>
-<button onclick="setWallpaper(2)">DARK FOREST</button>
-<button onclick="setWallpaper(3)">GLITCH GRID</button>
-<button onclick="setWallpaper(4)">GREEN VOID</button>
+<button onclick="setWallpaper(1)">кішЕчка</button>
+<button onclick="setWallpaper(2)">портал</button>
+<button onclick="setWallpaper(3)">червоні черепи</button>
+<button onclick="setWallpaper(4)">бедрок</button>
 <hr style="border-color:#56315f">
 <h3>SYSTEM</h3>
-<button onclick="beep()">TEST SOUND</button>
-<button onclick="fakeError()">TEST ERROR</button>
-<button onclick="desktop.classList.toggle('glitching')">TOGGLE GLITCH</button>
+<button onclick="beep()">перевірити звук</button>
+<button onclick="fakeError()">ERROR</button>
+<button onclick="desktop.classList.toggle('glitching')">гллюкк</button>
 `
 }
 
@@ -863,7 +997,7 @@ function runCommand(input) {
             break;
 
         case "matrix":
-            result = "01001000 01000101 01001100 01001100 01001111";
+            result = "01001001 00100000 01101100 01101111 01110110 01100101 00100000 01111001 01101111 01110101";
             break;
 
         case "":
