@@ -384,6 +384,28 @@ body {
     font-size: 12px;
     margin: 5px 0 15px;
 }
+    .video-file {
+    width: 100%;
+    margin: 15px 0;
+    padding: 10px;
+    background: #110c19;
+    border: 1px solid var(--purple);
+}
+
+.video-file video {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    max-height: 220px;
+    margin: auto;
+    object-fit: contain;
+    background: black;
+}
+
+.video-file p {
+    color: var(--green);
+    font-size: 12px;
+}
 </style>
 </head>
 
@@ -474,18 +496,38 @@ const windowData = {
         </div>
     `
 },
+
 files: {
-title: "MY FILES",
-content: `
-<h3>📁 C:/PANIHOLUB/</h3>
-<p>Вибери файл:</p>
-<button onclick="openWindow('diary')">📄 diary.txt</button>
-<button onclick="openWindow('music')">🎵 music.mp3</button>
-<button onclick="openWindow('readme')">📄 README.txt</button>
-<button onclick="openWindow('pomidor')">🖼️ pomidor.jpg</button>
-<button onclick="openWindow('secret')">🔒 hidden.dat</button>
-<button onclick="openWindow('classified')">☠ classified.txt</button>
-`
+    title: "MY FILES",
+    content: `
+        <h3>📁 C:/PANIHOLUB/</h3>
+        <p>Вибери файл:</p>
+
+        <button onclick="openWindow('diary')">📄 diary.txt</button>
+        <button onclick="openWindow('music')">🎵 music.mp3</button>
+        <button onclick="openWindow('readme')">📄 README.txt</button>
+        <button onclick="openWindow('pomidor')">🖼️ pomidor.jpg</button>
+        <button onclick="openWindow('secret')">🔒 hidden.dat</button>
+        <button onclick="openWindow('classified')">☠ classified.txt</button>
+
+        <hr style="border-color:#56315f">
+
+        <h3>🎞️ VIDEO FILES</h3>
+
+        <div class="video-file">
+            <p>01. yxtu.mp4</p>
+            <video controls preload="metadata">
+                <source src="video/yxtu.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="video-file">
+            <p>02. yxtuebat.mp4</p>
+            <video controls preload="metadata">
+                <source src="video/yxtuebat.mp4" type="video/mp4">
+            </video>
+        </div>
+    `
 },
 
 diary: {
