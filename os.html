@@ -574,112 +574,41 @@ content: `
 `
 },
 
+
 music: {
-title: "мизичний програвач",
-content: `
-<h3>♫ MY PLAYLIST</h3>
-<div class="music-line">
-<div class="playlist">
+    title: "музичний програвач",
+    content: `
+        <h3>♫ MY PLAYLIST</h3>
 
-    <div class="track">
-        <span class="track-name">01. Yello</span>
-        <audio controls>
-            <source src="music/Yello.mp3" type="audio/mpeg">
-        </audio>
-    </div>
+        <div class="music-player">
+            <p id="currentTrack">Оберіть пісню</p>
 
-    <div class="track">
-        <span class="track-name">02. 229</span>
-        <audio controls>
-            <source src="music/229.mp3" type="audio/mpeg">
-        </audio>
-    </div>
+            <audio id="playlistAudio" controls
+                   onended="nextTrack()"
+                   style="width:100%">
+            </audio>
 
-    <div class="track">
-        <span class="track-name">03. ХЗВ КЛИЧКО</span>
-        <audio controls>
-            <source src="music/ХЗВ КЛИЧКО.mp3" type="audio/mpeg">
-        </audio>
-    </div>
+            <div class="playlist">
 
-    <div class="track">
-        <span class="track-name">04. My Cat Jack Off Jill</span>
-        <audio controls>
-            <source src="music/My Cat Jack Off Jill.mp3" type="audio/mpeg">
-        </audio>
-    </div>
+                <button onclick="playTrack(0)">01. Yello</button>
+                <button onclick="playTrack(1)">02. 229</button>
+                <button onclick="playTrack(2)">03. Closer-Nine Inch Nails</button>
+                <button onclick="playTrack(3)">04. Chur-Йду на ви</button>
+                <button onclick="playTrack(4)">05. MFGreenGrey</button>
+                <button onclick="playTrack(5)">06. ОРЕСТ ЛЮТИЙ котлети з онука</button>
+                <button onclick="playTrack(6)">07. Моя планета Фліт</button>
+                <button onclick="playTrack(7)">08. Californication</button>
+                <button onclick="playTrack(8)">09. Messages from the Stars</button>
+                <button onclick="playTrack(9)">10. Miss Construction</button>
+                <button onclick="playTrack(10)">11. Nirvana - Lake Of Fire</button>
+                <button onclick="playTrack(11)">12. The Sisters Of Mercy</button>
+                <button onclick="playTrack(12)">13. Крихітка Цахес</button>
 
-    <div class="track">
-        <span class="track-name">05. MFGreenGrey</span>
-        <audio controls>
-            <source src="music/MFGreenGrey.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-
-    <div class="track">
-        <span class="track-name">06. ОРЕСТ ЛЮТИЙ котлети з онука</span>
-        <audio controls>
-            <source src="music/ОРЕСТ ЛЮТИЙ котлети з онука.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-
-    <div class="track">
-        <span class="track-name">07. Моя планета Фліт</span>
-        <audio controls>
-            <source src="music/Моя планета Фліт.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-
-    <div class="track">
-        <span class="track-name">08. Californication-Red Hot Chili Peppers</span>
-        <audio controls>
-            <source src="music/Californication-Red Hot Chili Peppers.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-     <div class="track">
-        <span class="track-name">09. Messages from the Stars -The Rah Band</span>
-        <audio controls>
-            <source src="music/Messages from the Stars -The Rah Band.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-    
-     <div class="track">
-        <span class="track-name">10. Miss Construction-Hass Und Liebe</span>
-        <audio controls>
-            <source src="music/Miss Construction-Hass Und Liebe.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-    
-     <div class="track">
-        <span class="track-name">11. Nirvana-Lake Of Fire</span>
-        <audio controls>
-            <source src="music/Nirvana-Lake Of Fire.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-    
-     <div class="track">
-        <span class="track-name">12. The Sisters Of Mercy-Lucretia My...</span>
-        <audio controls>
-            <source src="music/The Sisters Of Mercy-Lucretia My.. чото там.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-
-     <div class="track">
-        <span class="track-name">12. Крихітка Цахес - Вменеємен</span>
-        <audio controls>
-            <source src="music/Крихітка Цахес - Вменеємен.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-
-    <div class="track">
-        <span class="track-name">13. ЗЕ ЕНД...</span>
-    </div>
-
-</div>
-
-<button onclick="beep()">▶ TEST SYSTEM SOUND</button>
-`
+            </div>
+        </div>
+    `
 },
+
 
 readme: {
 title: "README.txt",
@@ -815,6 +744,90 @@ content: `
 };
 
 // Звуки
+    
+const musicTracks = [
+    {
+        name: "Yello",
+        src: "music/Yello.mp3"
+    },
+    {
+        name: "229",
+        src: "music/229.mp3"
+    },
+    {
+        name: "Nine Inch Nails",
+        src: "music/Nine Inch Nails.mp3"
+    },
+    {
+        name: "Chur-Йду на ви",
+        src: "music/Chur-Йду на ви.mp3"
+    },
+    {
+        name: "MFGreenGrey",
+        src: "music/MFGreenGrey.mp3"
+    },
+    {
+        name: "ОРЕСТ ЛЮТИЙ котлети з онука",
+        src: "music/ОРЕСТ ЛЮТИЙ котлети з онука.mp3"
+    },
+    {
+        name: "Моя планета Фліт",
+        src: "music/Моя планета Фліт.mp3"
+    },
+    {
+        name: "Californication",
+        src: "music/Californication-Red Hot Chili Peppers.mp3"
+    },
+    {
+        name: "Messages from the Stars",
+        src: "music/Messages from the Stars -The Rah Band.mp3"
+    },
+    {
+        name: "Miss Construction",
+        src: "music/Miss Construction-Hass Und Liebe.mp3"
+    },
+    {
+        name: "Nirvana - Lake Of Fire",
+        src: "music/Nirvana-Lake Of Fire.mp3"
+    },
+    {
+        name: "The Sisters Of Mercy",
+        src: "music/The Sisters Of Mercy-Lucretia My.. чото там.mp3"
+    },
+    {
+        name: "Крихітка Цахес",
+        src: "music/Крихітка Цахес - Вменеємен.mp3"
+    }
+];
+
+let currentTrackIndex = 0;
+
+function playTrack(index) {
+    const audio = document.getElementById("playlistAudio");
+    const title = document.getElementById("currentTrack");
+
+    if (!audio || !musicTracks[index]) return;
+
+    currentTrackIndex = index;
+
+    audio.src = musicTracks[index].src;
+    title.textContent = "♫ NOW PLAYING: " + musicTracks[index].name;
+
+    audio.play().catch(error => {
+        console.log("Не вдалося відтворити пісню:", error);
+    });
+}
+
+function nextTrack() {
+    currentTrackIndex++;
+
+    if (currentTrackIndex >= musicTracks.length) {
+        currentTrackIndex = 0;
+    }
+
+    playTrack(currentTrackIndex);
+}
+
 
 function beep(frequency=440,duration=0.12) {
     try {
