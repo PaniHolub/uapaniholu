@@ -394,7 +394,7 @@ body {
         <span>мусорка</span>
     </div>
 
-<div class="desktop-icon" ondblclick="openWindow()">
+<div class="desktop-icon" ondblclick="openWindow('error-gif')">
     <img src="gif/fier.gif" alt="">
     <span>...</span>
 </div>
@@ -436,6 +436,16 @@ let audioContext;
 
 const windowData = {
 
+"error-gif": {
+    title: "??? ERROR ???",
+    content: `
+        <div style="text-align:center;">
+            <img src="gif/errror.gif"
+                 alt="ERROR"
+                 style="width:100%; max-width:350px; height:auto;">
+        </div>
+    `
+},
 files: {
 title: "MY FILES",
 content: `
@@ -444,6 +454,7 @@ content: `
 <button onclick="openWindow('diary')">📄 diary.txt</button>
 <button onclick="openWindow('music')">🎵 music.mp3</button>
 <button onclick="openWindow('readme')">📄 README.txt</button>
+<button onclick="openWindow('pomidor')">🖼️ pomidor.jpg</button>
 <button onclick="openWindow('secret')">🔒 hidden.dat</button>
 <button onclick="openWindow('classified')">☠ classified.txt</button>
 `
@@ -576,6 +587,45 @@ content: `
 <p>Система працює нестабільно.</p>
 <p>Не натискай усе підряд.</p>
 `
+},
+    pomidor: {
+title: "pomidor.jpg",
+content: `
+
+    <div class="images">
+        <img src="images/pom1.jpg">
+        <p>ꕥ 01.07.26</p>
+    </div>
+ 
+ <div class="images">
+        <img src="images/pom2.jpg">
+        <p>ꕥ 20.07.26</p>
+    </div>
+ 
+ <div class="images">
+        <img src="images/pom3.jpg">
+        <p>ꕥ 03.08.26</p>
+    </div>
+
+     <div class="images">
+        <img src="images/pom4.jpg">
+        <p>ꕥ 10.08.26</p>
+    </div>
+
+     <div class="images">
+        <img src="images/pom5.jpg">
+        <p>ꕥ 22.08.26</p>
+    </div>
+
+     <div class="images">
+        <img src="images/pom6.jpg">
+        <p>ꕥ 06.09.26</p>
+    </div>
+
+     <div class="images">
+        <img src="images/pom7.jpg">
+        <p>ꕥ 16.09.26</p>
+    </div>
 },
 
 trash: {
@@ -877,10 +927,10 @@ updateClock();
 
 const errors = [
     "ERROR 0x000045: MEMORY NOT FOUND",
-    "WARNING: UNKNOWN USER DETECTED",
+    "ВСЕ НАХ ЗЛАМАЛОСЯ! ШО ТИ НАРОБИВ",
     "SYSTEM FAILURE: PLEASE DO NOT PANIC",
-    "404: REALITY NOT FOUND",
-    "CRITICAL ERROR: SOMETHING IS WRONG",
+    "404: пам-ба-ба-бам",
+    "куку прівєт, що, тіки лоиати вмієш?",
     "ACCESS VIOLATION AT 0x0000DEAD"
 ];
 
@@ -904,7 +954,7 @@ function fakeError() {
         <div class="window-content">
             <h3 style="color:#ff5555">SYSTEM ERROR</h3>
             <p>${message}</p>
-            <p>Це лише декоративна помилка.</p>
+            <p>бойся бухахахахха.</p>
             <button data-action="ok">OK</button>
         </div>
     `;
