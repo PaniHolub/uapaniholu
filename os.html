@@ -501,18 +501,27 @@ files: {
     title: "MY FILES",
     content: `
         <h3>📁 C:/PANIHOLUB/</h3>
-        <p>Вибери файл:</p>
+        <p>Оберіть папку:</p>
+
+        <button onclick="openWindow('videos')">
+            🎞️ VIDEO
+        </button>
+
+        <button onclick="openWindow('documents')">
+            📁 DOCUMENTS
+        </button>
 
         <button onclick="openWindow('diary')">📄 diary.txt</button>
         <button onclick="openWindow('music')">🎵 music.mp3</button>
-        <button onclick="openWindow('readme')">📄 README.txt</button>
         <button onclick="openWindow('pomidor')">🖼️ pomidor.jpg</button>
         <button onclick="openWindow('secret')">🔒 hidden.dat</button>
         <button onclick="openWindow('classified')">☠ classified.txt</button>
-
-        <hr style="border-color:#56315f">
-
-        <h3>🎞️ VIDEO FILES</h3>
+    `
+},
+     videos: {
+    title: "VIDEO",
+    content: `
+        <h3>📁 C:/PANIHOLUB/VIDEO/</h3>
 
         <div class="video-file">
             <p>01. yxtu.mp4</p>
@@ -527,6 +536,25 @@ files: {
                 <source src="video/yxtuebat.mp4" type="video/mp4">
             </video>
         </div>
+    `
+},
+    documents: {
+    title: "DOCUMENTS",
+    content: `
+        <h3>📁 C:/PANIHOLUB/DOCUMENTS/</h3>
+
+        <button onclick="openWindow('pdf')">
+            📕 GOrNDON.pdf
+        </button>
+    `
+},
+    pdf: {
+    title: "GOrNDON.pdf",
+    content: `
+        <iframe
+            src="pdf/GOrNDON.pdf"
+            style="width:100%; height:100%; min-height:500px; border:none; background:white;">
+        </iframe>
     `
 },
 
