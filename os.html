@@ -8,14 +8,9 @@
 <link rel="icon" href="images/favico.png">
 
 <style>
-    
-       * {
-    box-sizing: border-box;
-    cursor: url("./images/cursorLIF.png") 5 5, auto;
-}
-    
 * {
     box-sizing: border-box;
+    cursor: url("./images/cursorLIF.png") 5 5, auto;
 }
 
 :root {
@@ -40,8 +35,7 @@ body {
     width: 100%;
     position: relative;
     overflow: hidden;
-    padding: 15px;
-    padding-bottom: 55px;
+    padding: 15px 15px 55px;
     background-color: #08060d;
     background-image:
         linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
@@ -53,10 +47,6 @@ body {
         );
     transition: background .3s;
 }
-
-/* Шпалери */
-
-/* Шпалери */
 
 #desktop.wallpaper-1 {
     background-image: url("images/fooon.png");
@@ -81,8 +71,6 @@ body {
     background-size: cover;
     background-position: center;
 }
-
-/* Ефект CRT */
 
 #desktop::after {
     content: "";
@@ -335,6 +323,78 @@ body {
     padding: 8px 0;
 }
 
+/* Фотографії */
+
+.images {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 15px;
+    text-align: center;
+}
+
+.images img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border: 1px solid var(--purple);
+}
+
+.images p {
+    color: var(--green);
+    font-size: 12px;
+    margin: 5px 0 15px;
+}
+
+/* Перегляд окремого фото */
+
+.photo-viewer {
+    width: 100%;
+    text-align: center;
+}
+
+.photo-viewer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    margin: auto;
+    border: 1px solid var(--purple);
+}
+
+.photo-viewer p {
+    color: var(--green);
+    font-size: 12px;
+}
+
+/* Відео */
+
+.video-file {
+    width: 100%;
+    margin: 15px 0;
+    padding: 10px;
+    background: #110c19;
+    border: 1px solid var(--purple);
+}
+
+.video-file video {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    max-height: 220px;
+    margin: auto;
+    object-fit: contain;
+    background: black;
+}
+
+.video-file p {
+    color: var(--green);
+    font-size: 12px;
+}
+
 /* Мобільні */
 
 @media(max-width:600px) {
@@ -360,52 +420,6 @@ body {
         height: 43px;
     }
 }
-    /* Фотографії у вікні pomidor */
-
-.images {
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto 15px;
-    text-align: center;
-}
-
-.images img {
-    display: block;
-    width: 100%;
-    max-width: 280px;
-    height: auto;
-    object-fit: contain;
-    margin: 0 auto;
-    border: 1px solid var(--purple);
-}
-
-.images p {
-    color: var(--green);
-    font-size: 12px;
-    margin: 5px 0 15px;
-}
-    .video-file {
-    width: 100%;
-    margin: 15px 0;
-    padding: 10px;
-    background: #110c19;
-    border: 1px solid var(--purple);
-}
-
-.video-file video {
-    display: block;
-    width: 100%;
-    max-width: 350px;
-    max-height: 220px;
-    margin: auto;
-    object-fit: contain;
-    background: black;
-}
-
-.video-file p {
-    color: var(--green);
-    font-size: 12px;
-}
 </style>
 </head>
 
@@ -415,41 +429,41 @@ body {
 
 <div id="icons">
 
-  <div class="desktop-icon" ondblclick="openWindow('files')">
-    <img src="gif/пк.gif" alt="">
-    <span>компуктер</span>
-</div>
+    <div class="desktop-icon" ondblclick="openWindow('files')">
+        <img src="gif/пк.gif" alt="">
+        <span>компуктер</span>
+    </div>
 
     <div class="desktop-icon" ondblclick="openWindow('diary')">
         <span class="emoji">📄</span>
         <span>файли Епштейна.txt</span>
     </div>
 
-   <div class="desktop-icon" ondblclick="openWindow('music')">
-    <img src="gif/муз.gif" alt="">
-    <span>музика</span>
-</div>
+    <div class="desktop-icon" ondblclick="openWindow('music')">
+        <img src="gif/муз.gif" alt="">
+        <span>музика</span>
+    </div>
 
-<div class="desktop-icon" ondblclick="openWindow('terminal')">
-    <img src="gif/термінал.gif" alt="">
-    <span>термінатор</span>
-</div>
-    
-<div class="desktop-icon" ondblclick="openWindow('paint')">
-    <img src="images/paint.png" alt="">
-    <span>PAINT</span>
-</div>
+    <div class="desktop-icon" ondblclick="openWindow('terminal')">
+        <img src="gif/термінал.gif" alt="">
+        <span>термінатор</span>
+    </div>
+
+    <div class="desktop-icon" ondblclick="openWindow('paint')">
+        <img src="images/paint.png" alt="">
+        <span>PAINT</span>
+    </div>
 
     <div class="desktop-icon" ondblclick="openWindow('trash')">
         <span class="emoji">🗑️</span>
         <span>мусорка</span>
     </div>
 
-<div class="desktop-icon" ondblclick="openWindow('error-gif')">
-    <img src="gif/fier.gif" alt="">
-    <span>...</span>
-</div>
-    
+    <div class="desktop-icon" ondblclick="openWindow('error-gif')">
+        <img src="gif/fier.gif" alt="">
+        <span>...</span>
+    </div>
+
     <div class="desktop-icon" ondblclick="openWindow('settings')">
         <span class="emoji">⚙️</span>
         <span>SETTINGS</span>
@@ -488,318 +502,331 @@ let audioContext;
 const windowData = {
 
     "error-gif": {
-    title: "??? ERROR ???",
-    content: `
-        <div style="text-align:center;">
-            <img src="gif/errror.gif"
-                 alt="ERROR"
-                 style="width:100%; max-width:350px; height:auto;">
+        title: "??? ERROR ???",
+        content: `
+            <div style="text-align:center;">
+                <img src="gif/errror.gif"
+                     alt="ERROR"
+                     style="width:100%; max-width:350px; height:auto;">
 
-            <audio autoplay loop>
-                <source src="music/error.mp3" type="audio/mpeg">
-            </audio>
-        </div>
-    `
-},
-
-files: {
-    title: "MY FILES",
-    content: `
-        <h3>📁 C:/PANIHOLUB/</h3>
-        <p>Оберіть папку:</p>
-
-        <button onclick="openWindow('videos')">
-            🎞️ VIDEO
-        </button>
-
-        <button onclick="openWindow('documents')">
-            📁 DOCUMENTS
-        </button>
-
-        <button onclick="openWindow('diary')">📄 diary.txt</button>
-        <button onclick="openWindow('music')">🎵 music.mp3</button>
-        <button onclick="openWindow('pomidor')">🖼️ pomidor.jpg</button>
-        <button onclick="openWindow('secret')">🔒 hidden.dat</button>
-        <button onclick="openWindow('classified')">☠ classified.txt</button>
-    `
-},
-     videos: {
-    title: "VIDEO",
-    content: `
-        <h3>📁 C:/PANIHOLUB/VIDEO/</h3>
-
-        <div class="video-file">
-            <p>01. yxtu.mp4</p>
-            <video controls preload="metadata">
-                <source src="video/yxtu.mp4" type="video/mp4">
-            </video>
-        </div>
-
-        <div class="video-file">
-            <p>02. yxtuebat.mp4</p>
-            <video controls preload="metadata">
-                <source src="video/yxtuebat.mp4" type="video/mp4">
-            </video>
-        </div>
-    `
-},
-    documents: {
-    title: "DOCUMENTS",
-    content: `
-        <h3>📁 C:/PANIHOLUB/DOCUMENTS/</h3>
-
-        <button onclick="openWindow('pdf')">
-            📕 GOrNDON.pdf
-        </button>
-    `
-},
-    pdf: {
-    title: "GOrNDON.pdf",
-    content: `
-        <iframe
-            src="pdf/GOrNDON.pdf"
-            style="width:100%; height:100%; min-height:500px; border:none; background:white;">
-        </iframe>
-    `
-},
-
-diary: {
-title: "diary.txt - NOTEPAD",
-content: `
-<h3>PERSONAL DIARY</h3>
-<p>Пр, дивно що хоч хтось сюди зайшов.</p>
-<p>Мені дуже приємно буде якщо ти чисто символічно скинеш мені 1...тисячу...євро❤︎❤︎❤︎</p>
-<p>Гадаю тобі сподобається мій блядський комп'ютер.</p>
-<p style="color:#c77dff">Не довіряй файлам із дивними назвами пххпхпхпх.</p>
-`
-},
-
-
-music: {
-    title: "музичний програвач",
-    content: `
-        <h3>♫ MY PLAYLIST</h3>
-
-        <div class="music-player">
-            <p id="currentTrack">Оберіть пісню</p>
-
-            <audio id="playlistAudio" controls
-                   onended="nextTrack()"
-                   style="width:100%">
-            </audio>
-
-            <div class="playlist">
-
-                <button onclick="playTrack(0)">01. Yello</button>
-                <button onclick="playTrack(1)">02. 229</button>
-                <button onclick="playTrack(2)">03. Closer - Nine Inch Nails</button>
-                <button onclick="playTrack(3)">04. Chur - Йду на ви</button>
-                <button onclick="playTrack(4)">05. MFGreenGrey</button>
-                <button onclick="playTrack(5)">06. ОРЕСТ ЛЮТИЙ котлети з онука</button>
-                <button onclick="playTrack(6)">07. Моя планета Фліт</button>
-                <button onclick="playTrack(7)">08. Californication</button>
-                <button onclick="playTrack(8)">09. Messages from the Stars</button>
-                <button onclick="playTrack(9)">10. Miss Construction</button>
-                <button onclick="playTrack(10)">11. Nirvana - Lake Of Fire</button>
-                <button onclick="playTrack(11)">12. The Sisters Of Mercy</button>
-                <button onclick="playTrack(12)">13. Крихітка Цахес</button>
-
+                <audio autoplay loop>
+                    <source src="music/error.mp3" type="audio/mpeg">
+                </audio>
             </div>
-        </div>
-    `
-},
+        `
+    },
 
+    files: {
+        title: "MY FILES",
+        content: `
+            <h3>📁 C:/PANIHOLUB/</h3>
+            <p>Оберіть папку:</p>
 
-readme: {
-title: "README.txt",
-content: `
-<h3>Вітаю в блядському пк</h3>
-<p>Версія: 0.9.5</p>
-<p>Розробник: PANIHOLUB</p>
-<p>Система працює нестабільно.</p>
-<p>Не натискай усе підряд.</p>
-`
-},
+            <button onclick="openWindow('videos')">
+                🎞️ VIDEO
+            </button>
+
+            <button onclick="openWindow('documents')">
+                📁 DOCUMENTS
+            </button>
+
+            <button onclick="openWindow('photos')">
+                📁 фоточкі
+            </button>
+
+            <button onclick="openWindow('diary')">
+                📄 diary.txt
+            </button>
+
+            <button onclick="openWindow('music')">
+                🎵 music.mp3
+            </button>
+
+            <button onclick="openWindow('pomidor')">
+                🖼️ pomidor.jpg
+            </button>
+
+            <button onclick="openWindow('secret')">
+                🔒 hidden.dat
+            </button>
+
+            <button onclick="openWindow('classified')">
+                ☠ classified.txt
+            </button>
+        `
+    },
+
+    /* НОВА ПАПКА ФОТОЧКІ */
+
+    photos: {
+        title: "фоточкі",
+        content: `
+            <h3>📁 C:/PANIHOLUB/ФОТОЧКІ/</h3>
+
+            <p>Оберіть зображення:</p>
+
+            <button onclick="openWindow('paniholub-paint')">
+                🖼️ paniholub-paint.png
+            </button>
+        `
+    },
+
+    /* ПЕРЕГЛЯД ФАЙЛУ */
+
+    "paniholub-paint": {
+        title: "paniholub-paint.png",
+        content: `
+            <div class="photo-viewer">
+                <p>📷 paniholub-paint.png</p>
+
+                <img
+                    src="images/paniholub-paint.png"
+                    alt="paniholub-paint"
+                >
+
+                <p>IMAGE FILE / PNG</p>
+            </div>
+        `
+    },
+
+    videos: {
+        title: "VIDEO",
+        content: `
+            <h3>📁 C:/PANIHOLUB/VIDEO/</h3>
+
+            <div class="video-file">
+                <p>01. yxtu.mp4</p>
+                <video controls preload="metadata">
+                    <source src="video/yxtu.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="video-file">
+                <p>02. yxtuebat.mp4</p>
+                <video controls preload="metadata">
+                    <source src="video/yxtuebat.mp4" type="video/mp4">
+                </video>
+            </div>
+        `
+    },
+
+    documents: {
+        title: "DOCUMENTS",
+        content: `
+            <h3>📁 C:/PANIHOLUB/DOCUMENTS/</h3>
+
+            <button onclick="openWindow('pdf')">
+                📕 GOrNDON.pdf
+            </button>
+        `
+    },
+
+    pdf: {
+        title: "GOrNDON.pdf",
+        content: `
+            <iframe
+                src="pdf/GOrNDON.pdf"
+                style="width:100%; height:100%; min-height:500px; border:none; background:white;">
+            </iframe>
+        `
+    },
+
+    diary: {
+        title: "diary.txt - NOTEPAD",
+        content: `
+            <h3>PERSONAL DIARY</h3>
+            <p>Пр, дивно що хоч хтось сюди зайшов.</p>
+            <p>Мені дуже приємно буде якщо ти чисто символічно скинеш мені 1...тисячу...євро❤︎❤︎❤︎</p>
+            <p>Гадаю тобі сподобається мій блядський комп'ютер.</p>
+            <p style="color:#c77dff">Не довіряй файлам із дивними назвами пххпхпхпх.</p>
+        `
+    },
+
+    music: {
+        title: "музичний програвач",
+        content: `
+            <h3>♫ MY PLAYLIST</h3>
+
+            <div class="music-player">
+                <p id="currentTrack">Оберіть пісню</p>
+
+                <audio id="playlistAudio" controls
+                       onended="nextTrack()"
+                       style="width:100%">
+                </audio>
+
+                <div class="playlist">
+                    <button onclick="playTrack(0)">01. Yello</button>
+                    <button onclick="playTrack(1)">02. 229</button>
+                    <button onclick="playTrack(2)">03. Closer - Nine Inch Nails</button>
+                    <button onclick="playTrack(3)">04. Chur - Йду на ви</button>
+                    <button onclick="playTrack(4)">05. MFGreenGrey</button>
+                    <button onclick="playTrack(5)">06. ОРЕСТ ЛЮТИЙ котлети з онука</button>
+                    <button onclick="playTrack(6)">07. Моя планета Фліт</button>
+                    <button onclick="playTrack(7)">08. Californication</button>
+                    <button onclick="playTrack(8)">09. Messages from the Stars</button>
+                    <button onclick="playTrack(9)">10. Miss Construction</button>
+                    <button onclick="playTrack(10)">11. Nirvana - Lake Of Fire</button>
+                    <button onclick="playTrack(11)">12. The Sisters Of Mercy</button>
+                    <button onclick="playTrack(12)">13. Крихітка Цахес</button>
+                </div>
+            </div>
+        `
+    },
+
+    readme: {
+        title: "README.txt",
+        content: `
+            <h3>Вітаю в блядському пк</h3>
+            <p>Версія: 0.9.5</p>
+            <p>Розробник: PANIHOLUB</p>
+            <p>Система працює нестабільно.</p>
+            <p>Не натискай усе підряд.</p>
+        `
+    },
+
     pomidor: {
-title: "pomidor.jpg",
-content: `
+        title: "pomidor.jpg",
+        content: `
+            <div class="images">
+                <img src="images/pom1.jpg">
+                <p>ꕥ 01.07.26</p>
+            </div>
 
-    <div class="images">
-        <img src="images/pom1.jpg">
-        <p>ꕥ 01.07.26</p>
-    </div>
- 
- <div class="images">
-        <img src="images/pom2.jpg">
-        <p>ꕥ 20.07.26</p>
-    </div>
- 
- <div class="images">
-        <img src="images/pom3.jpg">
-        <p>ꕥ 03.08.26</p>
-    </div>
+            <div class="images">
+                <img src="images/pom2.jpg">
+                <p>ꕥ 20.07.26</p>
+            </div>
 
-     <div class="images">
-        <img src="images/pom4.jpg">
-        <p>ꕥ 10.08.26</p>
-    </div>
+            <div class="images">
+                <img src="images/pom3.jpg">
+                <p>ꕥ 03.08.26</p>
+            </div>
 
-     <div class="images">
-        <img src="images/pom5.jpg">
-        <p>ꕥ 22.08.26</p>
-    </div>
+            <div class="images">
+                <img src="images/pom4.jpg">
+                <p>ꕥ 10.08.26</p>
+            </div>
 
-     <div class="images">
-        <img src="images/pom6.jpg">
-        <p>ꕥ 06.09.26</p>
-    </div>
+            <div class="images">
+                <img src="images/pom5.jpg">
+                <p>ꕥ 22.08.26</p>
+            </div>
 
-         <div class="images">
-        <img src="images/pom7.jpg">
-        <p>ꕥ 16.09.26</p>
-    </div>
-`
-},
+            <div class="images">
+                <img src="images/pom6.jpg">
+                <p>ꕥ 06.09.26</p>
+            </div>
 
-trash: {
-title: "RECYCLE BIN",
-content: `
-<h3>🗑️ RECYCLE BIN</h3>
-<p>3 objects found.</p>
-<p>old_memories.txt</p>
-<p>залупа.dat</p>
-<p>system32.exe</p>
-<button onclick="fakeError()">RESTORE ALL</button>
-`
-},
+            <div class="images">
+                <img src="images/pom7.jpg">
+                <p>ꕥ 16.09.26</p>
+            </div>
+        `
+    },
 
-secret: {
-title: "sup.dat",
-content: `
-<h3 style="color:#ff5555">ACCESS GRANTED</h3>
-<p>це дуже секретний файл.</p>
-<p>Але це ще не все, їх тут стає все більше і більше.</p>
-<p>Спробуй написати в терміналі:</p>
-<p style="color:#c77dff">help</p>
-`
-},
+    trash: {
+        title: "RECYCLE BIN",
+        content: `
+            <h3>🗑️ RECYCLE BIN</h3>
+            <p>3 objects found.</p>
+            <p>old_memories.txt</p>
+            <p>залупа.dat</p>
+            <p>system32.exe</p>
+            <button onclick="fakeError()">RESTORE ALL</button>
+        `
+    },
 
-classified: {
-title: "classified.txt",
-content: `
-<h3 style="color:red">TOP SECRET</h3>
-<p>Файл пошкоджений.</p>
-<p>Частина інформації втрачена.</p>
-<p>USER: UNKNOWN</p>
-<p>STATUS: WATCHING</p>
-`
-},
+    secret: {
+        title: "sup.dat",
+        content: `
+            <h3 style="color:#ff5555">ACCESS GRANTED</h3>
+            <p>це дуже секретний файл.</p>
+            <p>Але це ще не все, їх тут стає все більше і більше.</p>
+            <p>Спробуй написати в терміналі:</p>
+            <p style="color:#c77dff">help</p>
+        `
+    },
 
-terminal: {
-title: "TERMINAL.EXE",
-content: `
-<div id="terminal-output">PANIHOLUB TERMINAL [Version 0.9.4]
+    classified: {
+        title: "classified.txt",
+        content: `
+            <h3 style="color:red">TOP SECRET</h3>
+            <p>Файл пошкоджений.</p>
+            <p>Частина інформації втрачена.</p>
+            <p>USER: UNKNOWN</p>
+            <p>STATUS: WATCHING</p>
+        `
+    },
+
+    terminal: {
+        title: "TERMINAL.EXE",
+        content: `
+            <div id="terminal-output">PANIHOLUB TERMINAL [Version 0.9.4]
 напиши 'help' щоб побачити команди.
 
 </div>
-<div style="display:flex;gap:5px">
-<span style="color:#c77dff">C:\\></span>
-<input id="terminal-input" autocomplete="off" spellcheck="false">
-</div>
-`
-},
-    paint: {
-    title: "PANIHOLUB PAINT",
-    content: `
-        <iframe
-            src="https://paniholub.github.io/paniholub-paint/"
-            style="
-                width:100%;
-                height:100%;
-                min-height:550px;
-                border:none;
-                background:#08060d;
-            ">
-        </iframe>
-    `
-},
+            <div style="display:flex;gap:5px">
+                <span style="color:#c77dff">C:\\></span>
+                <input id="terminal-input" autocomplete="off" spellcheck="false">
+            </div>
+        `
+    },
 
-settings: {
-title: "SYSTEM SETTINGS",
-content: `
-<h3>DISPLAY SETTINGS</h3>
-<p>Choose wallpaper:</p>
-<button onclick="setWallpaper(1)">кішЕчка</button>
-<button onclick="setWallpaper(2)">портал</button>
-<button onclick="setWallpaper(3)">червоні черепи</button>
-<button onclick="setWallpaper(4)">бедрок</button>
-<hr style="border-color:#56315f">
-<h3>SYSTEM</h3>
-<button onclick="beep()">перевірити звук</button>
-<button onclick="fakeError()">ERROR</button>
-<button onclick="desktop.classList.toggle('glitching')">гллюкк</button>
-`
-}
+    paint: {
+        title: "PANIHOLUB PAINT",
+        content: `
+            <iframe
+                src="https://paniholub.github.io/paniholub-paint/"
+                style="
+                    width:100%;
+                    height:100%;
+                    min-height:550px;
+                    border:none;
+                    background:#08060d;
+                ">
+            </iframe>
+        `
+    },
+
+    settings: {
+        title: "SYSTEM SETTINGS",
+        content: `
+            <h3>DISPLAY SETTINGS</h3>
+            <p>Choose wallpaper:</p>
+
+            <button onclick="setWallpaper(1)">кішЕчка</button>
+            <button onclick="setWallpaper(2)">портал</button>
+            <button onclick="setWallpaper(3)">червоні черепи</button>
+            <button onclick="setWallpaper(4)">бедрок</button>
+
+            <hr style="border-color:#56315f">
+
+            <h3>SYSTEM</h3>
+            <button onclick="beep()">перевірити звук</button>
+            <button onclick="fakeError()">ERROR</button>
+            <button onclick="desktop.classList.toggle('glitching')">гллюкк</button>
+        `
+    }
 
 };
 
-// Звуки
-    
+// Музика
+
 const musicTracks = [
-    {
-        name: "Yello",
-        src: "music/Yello.mp3"
-    },
-    {
-        name: "229",
-        src: "music/229.mp3"
-    },
-    {
-        
-    name: "Closer - Nine Inch Nails",
-    src: "music/Closer-Nine Inch Nails.mp3"
-    },
-    {
-        
-    name: "Chur - Йду на ви",
-    src: "music/Chur - Йду на ви.mp3"
-    },
-    {
-        name: "MFGreenGrey",
-        src: "music/MFGreenGrey.mp3"
-    },
-    {
-        name: "ОРЕСТ ЛЮТИЙ котлети з онука",
-        src: "music/ОРЕСТ ЛЮТИЙ котлети з онука.mp3"
-    },
-    {
-        name: "Моя планета Фліт",
-        src: "music/Моя планета Фліт.mp3"
-    },
-    {
-        name: "Californication",
-        src: "music/Californication-Red Hot Chili Peppers.mp3"
-    },
-    {
-        name: "Messages from the Stars",
-        src: "music/Messages from the Stars -The Rah Band.mp3"
-    },
-    {
-        name: "Miss Construction",
-        src: "music/Miss Construction-Hass Und Liebe.mp3"
-    },
-    {
-        name: "Nirvana - Lake Of Fire",
-        src: "music/Nirvana-Lake Of Fire.mp3"
-    },
-    {
-        name: "The Sisters Of Mercy",
-        src: "music/The Sisters Of Mercy-Lucretia My.. чото там.mp3"
-    },
-    {
-        name: "Крихітка Цахес",
-        src: "music/Крихітка Цахес - Вменеємен.mp3"
-    }
+    { name: "Yello", src: "music/Yello.mp3" },
+    { name: "229", src: "music/229.mp3" },
+    { name: "Closer - Nine Inch Nails", src: "music/Closer-Nine Inch Nails.mp3" },
+    { name: "Chur - Йду на ви", src: "music/Chur - Йду на ви.mp3" },
+    { name: "MFGreenGrey", src: "music/MFGreenGrey.mp3" },
+    { name: "ОРЕСТ ЛЮТИЙ котлети з онука", src: "music/ОРЕСТ ЛЮТИЙ котлети з онука.mp3" },
+    { name: "Моя планета Фліт", src: "music/Моя планета Фліт.mp3" },
+    { name: "Californication", src: "music/Californication-Red Hot Chili Peppers.mp3" },
+    { name: "Messages from the Stars", src: "music/Messages from the Stars -The Rah Band.mp3" },
+    { name: "Miss Construction", src: "music/Miss Construction-Hass Und Liebe.mp3" },
+    { name: "Nirvana - Lake Of Fire", src: "music/Nirvana-Lake Of Fire.mp3" },
+    { name: "The Sisters Of Mercy", src: "music/The Sisters Of Mercy-Lucretia My.. чото там.mp3" },
+    { name: "Крихітка Цахес", src: "music/Крихітка Цахес - Вменеємен.mp3" }
 ];
 
 let currentTrackIndex = 0;
@@ -811,7 +838,6 @@ function playTrack(index) {
     if (!audio || !musicTracks[index]) return;
 
     currentTrackIndex = index;
-
     audio.src = musicTracks[index].src;
     title.textContent = "♫ NOW PLAYING: " + musicTracks[index].name;
 
@@ -830,11 +856,15 @@ function nextTrack() {
     playTrack(currentTrackIndex);
 }
 
+// Звуки
 
 function beep(frequency=440,duration=0.12) {
     try {
         audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-        if(audioContext.state === "suspended") audioContext.resume();
+
+        if(audioContext.state === "suspended") {
+            audioContext.resume();
+        }
 
         const oscillator = audioContext.createOscillator();
         const gain = audioContext.createGain();
@@ -860,13 +890,11 @@ function openWindow(id) {
 
     if(existing) {
         existing.style.display = "flex";
-        existing.style.zIndex = ++zIndex;
         focusWindow(existing);
         return;
     }
 
     const data = windowData[id];
-
     const win = document.createElement("div");
 
     win.className = "window";
@@ -881,12 +909,14 @@ function openWindow(id) {
     win.innerHTML = `
         <div class="titlebar">
             <span>◈ ${data.title}</span>
+
             <div class="window-buttons">
                 <button data-action="min">_</button>
                 <button data-action="max">□</button>
                 <button data-action="close">×</button>
             </div>
         </div>
+
         <div class="window-content">${data.content}</div>
     `;
 
@@ -906,12 +936,15 @@ function openWindow(id) {
     };
 
     win.querySelector('[data-action="max"]').onclick = () => {
+
         if(win.dataset.maximized === "true") {
             win.style.left = win.dataset.oldLeft;
             win.style.top = win.dataset.oldTop;
             win.style.width = win.dataset.oldWidth;
             win.style.height = win.dataset.oldHeight;
+
             win.dataset.maximized = "false";
+
         } else {
             win.dataset.oldLeft = win.style.left;
             win.dataset.oldTop = win.style.top;
@@ -922,6 +955,7 @@ function openWindow(id) {
             win.style.top = "0";
             win.style.width = "100%";
             win.style.height = "calc(100% - 43px)";
+
             win.dataset.maximized = "true";
         }
     };
@@ -932,24 +966,30 @@ function openWindow(id) {
     beep(600,0.07);
 
     const terminal = win.querySelector("#terminal-input");
+
     if(terminal) {
         terminal.addEventListener("keydown",e=>{
             if(e.key === "Enter") {
                 runCommand(terminal);
             }
         });
+
         terminal.focus();
     }
 }
 
 function focusWindow(win) {
     win.style.zIndex = ++zIndex;
-    document.querySelectorAll(".window").forEach(w=>w.classList.remove("active"));
+
+    document.querySelectorAll(".window").forEach(w=>{
+        w.classList.remove("active");
+    });
+
     win.classList.add("active");
     updateTasks();
 }
 
-// Перетягування
+// Перетягування вікон
 
 function makeDraggable(win) {
 
@@ -975,13 +1015,17 @@ function makeDraggable(win) {
     });
 
     bar.addEventListener("pointermove",e=>{
+
         if(!dragging) return;
 
         const x = startLeft + e.clientX-startX;
         const y = startTop + e.clientY-startY;
 
-        win.style.left = Math.max(0,Math.min(x,desktop.clientWidth-win.offsetWidth))+"px";
-        win.style.top = Math.max(0,Math.min(y,desktop.clientHeight-win.offsetHeight-43))+"px";
+        win.style.left =
+            Math.max(0,Math.min(x,desktop.clientWidth-win.offsetWidth))+"px";
+
+        win.style.top =
+            Math.max(0,Math.min(y,desktop.clientHeight-win.offsetHeight-43))+"px";
     });
 
     bar.addEventListener("pointerup",()=>dragging=false);
@@ -1002,12 +1046,15 @@ function updateTasks() {
         button.textContent = win.dataset.window;
 
         button.onclick = () => {
+
             if(win.style.display === "none") {
                 win.style.display = "flex";
                 focusWindow(win);
+
             } else if(win.classList.contains("active")) {
                 win.style.display = "none";
                 updateTasks();
+
             } else {
                 focusWindow(win);
             }
@@ -1017,11 +1064,14 @@ function updateTasks() {
     });
 }
 
-// Меню START
+// START MENU
 
 function toggleMenu() {
     const menu = document.getElementById("start-menu");
-    menu.style.display = menu.style.display === "block" ? "none" : "block";
+
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
+
     beep(500,0.05);
 }
 
@@ -1031,7 +1081,8 @@ function closeMenu() {
 
 // Шпалери
 
-    function setWallpaper(number) {
+function setWallpaper(number) {
+
     desktop.classList.remove(
         "wallpaper-1",
         "wallpaper-2",
@@ -1043,15 +1094,19 @@ function closeMenu() {
 
     localStorage.setItem("ph-wallpaper", number);
 
-    beep(700, 0.1);
+    beep(700,0.1);
 }
 
 // Годинник
 
 function updateClock() {
     const now = new Date();
+
     document.getElementById("clock").textContent =
-        now.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"});
+        now.toLocaleTimeString("uk-UA",{
+            hour:"2-digit",
+            minute:"2-digit"
+        });
 }
 
 setInterval(updateClock,1000);
@@ -1073,6 +1128,7 @@ function fakeError() {
     const message = errors[Math.floor(Math.random()*errors.length)];
 
     const win = document.createElement("div");
+
     win.className = "window";
     win.style.left = Math.random()*150+30+"px";
     win.style.top = Math.random()*100+40+"px";
@@ -1081,10 +1137,12 @@ function fakeError() {
     win.innerHTML = `
         <div class="titlebar">
             <span>⚠ SYSTEM ERROR</span>
+
             <div class="window-buttons">
                 <button data-action="close">×</button>
             </div>
         </div>
+
         <div class="window-content">
             <h3 style="color:#ff5555">SYSTEM ERROR</h3>
             <p>${message}</p>
@@ -1095,8 +1153,15 @@ function fakeError() {
 
     windowsArea.appendChild(win);
 
-    win.querySelector('[data-action="close"]').onclick = ()=>win.remove();
-    win.querySelector('[data-action="ok"]').onclick = ()=>win.remove();
+    win.querySelector('[data-action="close"]').onclick = ()=> {
+        win.remove();
+        updateTasks();
+    };
+
+    win.querySelector('[data-action="ok"]').onclick = ()=> {
+        win.remove();
+        updateTasks();
+    };
 
     makeDraggable(win);
     updateTasks();
@@ -1157,9 +1222,10 @@ function runCommand(input) {
             result = "UNKNOWN COMMAND: "+command+"\nType help.";
     }
 
-    output.textContent += "\nC:\\> "+command+"\n"+result+"\n";
-    output.scrollTop = output.scrollHeight;
+    output.textContent +=
+        "\nC:\\> "+command+"\n"+result+"\n";
 
+    output.scrollTop = output.scrollHeight;
     input.value = "";
 }
 
@@ -1175,13 +1241,18 @@ if(savedWallpaper && ["1","2","3","4"].includes(savedWallpaper)) {
 
 let secretClicks = 0;
 
-document.querySelector(".emoji").addEventListener("click",()=>{
-    secretClicks++;
-    if(secretClicks >= 7) {
-        openWindow("classified");
-        secretClicks=0;
-    }
-});
+const secretIcon = document.querySelector(".emoji");
+
+if(secretIcon) {
+    secretIcon.addEventListener("click",()=>{
+        secretClicks++;
+
+        if(secretClicks >= 7) {
+            openWindow("classified");
+            secretClicks=0;
+        }
+    });
+}
 
 // Подвійне натискання іконок
 
