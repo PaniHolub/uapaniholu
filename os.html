@@ -360,6 +360,30 @@ body {
         height: 43px;
     }
 }
+    /* Фотографії у вікні pomidor */
+
+.images {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 15px;
+    text-align: center;
+}
+
+.images img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border: 1px solid var(--purple);
+}
+
+.images p {
+    color: var(--green);
+    font-size: 12px;
+    margin: 5px 0 15px;
+}
 </style>
 </head>
 
@@ -436,13 +460,17 @@ let audioContext;
 
 const windowData = {
 
-"error-gif": {
+    "error-gif": {
     title: "??? ERROR ???",
     content: `
         <div style="text-align:center;">
             <img src="gif/errror.gif"
                  alt="ERROR"
                  style="width:100%; max-width:350px; height:auto;">
+
+            <audio autoplay loop>
+                <source src="music/error.mp3" type="audio/mpeg">
+            </audio>
         </div>
     `
 },
