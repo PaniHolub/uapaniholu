@@ -434,6 +434,11 @@ body {
     <img src="gif/термінал.gif" alt="">
     <span>термінатор</span>
 </div>
+    
+<div class="desktop-icon" ondblclick="openWindow('paint')">
+    <img src="images/paint.png" alt="">
+    <span>PAINT</span>
+</div>
 
     <div class="desktop-icon" ondblclick="openWindow('trash')">
         <span class="emoji">🗑️</span>
@@ -773,6 +778,21 @@ content: `
 <input id="terminal-input" autocomplete="off" spellcheck="false">
 </div>
 `
+},
+    paint: {
+    title: "PANIHOLUB PAINT",
+    content: `
+        <iframe
+            src="https://paniholub.github.io/paniholub-paint/"
+            style="
+                width:100%;
+                height:100%;
+                min-height:550px;
+                border:none;
+                background:#08060d;
+            ">
+        </iframe>
+    `
 },
 
 settings: {
